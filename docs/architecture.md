@@ -5,7 +5,7 @@ pure protocol library underneath it. There is no daemon, no D-Bus service and no
 kernel component. This document describes the module map, the threading model, the
 persistence formats, the firmware-updater subsystem and the test strategy.
 
-> **Note on status (0.1.4):** all modules below are implemented and covered by the
+> **Note on status (0.1.5):** all modules below are implemented and covered by the
 > offline test suite; the GTK UI and the simulated firmware flow are additionally
 > exercised by the scripted self-tests described in [testing.md](testing.md).
 > Real-hardware writes and the firmware flash are manual validation steps that

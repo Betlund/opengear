@@ -120,6 +120,8 @@ pub struct Options {
     pub ui_test: bool,
     /// Development: check GitHub for a newer app release and exit.
     pub check_app_update: bool,
+    /// Development: download and install the newest app release, then exit.
+    pub install_app_update: bool,
     /// Hidden development mode: exercise core UI flows against the simulator.
     pub self_test: bool,
     /// Hidden development mode: exercise the firmware update flow end-to-end
@@ -176,6 +178,7 @@ impl Options {
                 "--probe-events" => options.probe_events = true,
                 "--ui-test" => options.ui_test = true,
                 "--check-app-update" => options.check_app_update = true,
+                "--install-app-update" => options.install_app_update = true,
                 "--self-test" => options.self_test = true,
                 "--firmware-self-test" => options.firmware_self_test = true,
                 "--firmware-check-test" => options.firmware_check_test = true,
@@ -188,7 +191,7 @@ impl Options {
                 }
                 "--help" | "-h" => {
                     println!(
-                        "OpenGear {}\n\nUSAGE:\n    opengear [OPTIONS]\n\nOPTIONS:\n    --simulate             Run against a simulated mouse (no hardware access)\n    --page <id>            Open a specific page: overview|performance|buttons|profiles|firmware|settings\n    --theme <mode>         Override the theme: system|light|dark\n    --language <lang>      Override the language: system|en|zh\n    --diagnose             Print the detected device and its configuration, then exit (read-only)\n    --replace              Replace a running OpenGear instance (after rebuilding)\n    --probe-config         Development: dump the raw configuration-read report framing\n    --probe-events         Read-only: dump raw vendor input reports for 8 seconds\n    --ui-test              Development: programmatically exercise the polling-rate combo + apply\n    --check-app-update     Development: check GitHub Releases for a newer app build and exit\n    --screenshot <dir>     Development: capture each page to <dir> and exit\n    --dialog-preview       Development: capture the modal dialogs to the screenshot directory\n    --self-test            Development: scripted simulator checks for the core flows\n    --firmware-self-test   Development: simulated firmware update end-to-end (updater build)\n    --firmware-failure-test Development: simulated firmware failure/recovery path (updater build)\n    --firmware-check-test  Development: one live update check against the vendor page\n    --stress-test          Development: UI rebuild/page-switch stress test\n    --exit-after <ms>      Development: quit after N milliseconds\n    -h, --help             Print help\n    -V, --version          Print version",
+                        "OpenGear {}\n\nUSAGE:\n    opengear [OPTIONS]\n\nOPTIONS:\n    --simulate             Run against a simulated mouse (no hardware access)\n    --page <id>            Open a specific page: overview|performance|buttons|profiles|firmware|settings\n    --theme <mode>         Override the theme: system|light|dark\n    --language <lang>      Override the language: system|en|zh\n    --diagnose             Print the detected device and its configuration, then exit (read-only)\n    --replace              Replace a running OpenGear instance (after rebuilding)\n    --probe-config         Development: dump the raw configuration-read report framing\n    --probe-events         Read-only: dump raw vendor input reports for 8 seconds\n    --ui-test              Development: programmatically exercise the polling-rate combo + apply\n    --check-app-update     Development: check GitHub Releases for a newer app build and exit\n    --install-app-update   Development: download/verify/install the newest app release and exit\n    --screenshot <dir>     Development: capture each page to <dir> and exit\n    --dialog-preview       Development: capture the modal dialogs to the screenshot directory\n    --self-test            Development: scripted simulator checks for the core flows\n    --firmware-self-test   Development: simulated firmware update end-to-end (updater build)\n    --firmware-failure-test Development: simulated firmware failure/recovery path (updater build)\n    --firmware-check-test  Development: one live update check against the vendor page\n    --stress-test          Development: UI rebuild/page-switch stress test\n    --exit-after <ms>      Development: quit after N milliseconds\n    -h, --help             Print help\n    -V, --version          Print version",
                         env!("CARGO_PKG_VERSION")
                     );
                     std::process::exit(0);
@@ -513,6 +516,9 @@ pub fn run(options: Options) -> glib::ExitCode {
     }
     if options.check_app_update {
         return run_app_update_check();
+    }
+    if options.install_app_update {
+        return run_app_update_install();
     }
     // Development/headless modes must never forward activation to an already
     // running desktop instance (GApplication is single-instance by default);
@@ -2414,6 +2420,80 @@ pub fn run_app_update_check() -> glib::ExitCode {
         }
         Err(error) => {
             println!("update check failed: {error}");
+            glib::ExitCode::FAILURE
+        }
+    }
+}
+
+/// Development/console entry point: download and install the newest published
+/// release into the running executable (download/checksum/atomic-install path).
+pub fn run_app_update_install() -> glib::ExitCode {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    let exe = match std::env::current_exe() {
+        Ok(path) => path,
+        Err(error) => {
+            println!("cannot determine the running executable: {error}");
+            return glib::ExitCode::FAILURE;
+        }
+    };
+    println!(
+        "Updating {} from {}",
+        exe.display(),
+        crate::app_update::GITHUB_REPOSITORY
+    );
+    let release = match crate::app_update::fetch_latest_release() {
+        Ok(Some(release)) => release,
+        Ok(None) => {
+            println!("no published release found");
+            return glib::ExitCode::SUCCESS;
+        }
+        Err(error) => {
+            println!("could not fetch the release: {error}");
+            return glib::ExitCode::FAILURE;
+        }
+    };
+    println!(
+        "release {}: {} ({} bytes)",
+        release.version, release.asset_name, release.asset_size
+    );
+    let last_percent = AtomicU64::new(0);
+    let progress = |done: u64, total: u64| {
+        if let Some(percent) = done.saturating_mul(100).checked_div(total) {
+            let previous = last_percent.load(Ordering::Relaxed);
+            if percent >= previous + 10 {
+                last_percent.store(percent, Ordering::Relaxed);
+                eprint!("\r  downloading… {percent}%");
+            }
+        }
+    };
+    let result = crate::app_update::download_and_install(&release, &exe, progress);
+    eprintln!();
+    match result {
+        Ok(crate::app_update::InstallOutcome::Installed { version, .. }) => {
+            println!(
+                "verified and installed version {version} into {}",
+                exe.display()
+            );
+            glib::ExitCode::SUCCESS
+        }
+        Ok(crate::app_update::InstallOutcome::SavedForManualInstall { path, .. }) => {
+            println!(
+                "directory not writable; verified binary saved to {}",
+                path.display()
+            );
+            if let Some(command) = crate::app_update::manual_install_command(
+                &crate::app_update::InstallOutcome::SavedForManualInstall {
+                    path,
+                    target: exe,
+                    version: release.version,
+                },
+            ) {
+                println!("install with: {command}");
+            }
+            glib::ExitCode::SUCCESS
+        }
+        Err(error) => {
+            println!("update failed: {error}");
             glib::ExitCode::FAILURE
         }
     }

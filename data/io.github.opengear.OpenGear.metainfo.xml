@@ -58,6 +58,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="0.1.5" date="2026-11-29">
+      <description>
+        <p>Add a development --install-app-update helper that exercises the real GitHub download, SHA-256 verification and atomic install path.</p>
+      </description>
+    </release>
     <release version="0.1.4" date="2026-11-29">
       <description>
         <p>Add in-application software updates from GitHub Releases (Settings → Software update): checks the official release feed on explicit request, verifies the SHA-256 checksum and ELF header, atomically replaces a writable installation and otherwise shows a verified manual install command. Includes a tag-triggered release workflow.</p>

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.5 — 2026-11-29
+
+- Add `--install-app-update` development helper: downloads the newest published
+  GitHub release, verifies its SHA-256 and atomically re-installs it into the
+  running executable. This exercises the same code path as the GUI updater
+  end-to-end (`v0.1.4` release assets were verified this way).
+- Documentation: update repository/release links for `Betlund/opengear`.
+
 ## 0.1.4 — 2026-11-29
 
 - Add **Settings → Software update**: user-initiated check of

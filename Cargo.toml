@@ -1,6 +1,6 @@
 [package]
 name = "opengear"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2021"
 rust-version = "1.92"
 description = "Open-source Linux configurator and driver for the Endgame Gear OP1 8k v2 gaming mouse"

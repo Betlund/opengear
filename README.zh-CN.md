@@ -12,7 +12,7 @@ OpenGear 是一款面向 Linux 的开源鼠标配置应用，支持 **Endgame Ge
 [真机验证清单](docs/hardware-validation.md) ·
 [固件代码审阅](docs/review-firmware.md)
 
-> **项目状态（0.1.4）：** 功能已完成，并通过无硬件模拟器验证（198 项协议 / 设备 /
+> **项目状态（0.1.5）：** 功能已完成，并通过无硬件模拟器验证（198 项协议 / 设备 /
 > 配置档 / 固件更新单元测试，以及脚本化的端到端界面自检）。真机验证为手动步骤：
 > 配置写入与**固件更新**需要维护者安装 udev 规则、审阅固件代码并明确批准设备测试
 > 后才能进行 —— 参见 [docs/firmware-update.md](docs/firmware-update.md)。

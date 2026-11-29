@@ -322,6 +322,32 @@ pub fn check_for_update(current_version: &str) -> Result<CheckOutcome, UpdateErr
     }
 }
 
+/// Fetch the newest published release even when it is not newer than the
+/// running version. Used by the `--install-app-update` development helper to
+/// exercise the real download/checksum/install path.
+pub fn fetch_latest_release() -> Result<Option<AppRelease>, UpdateError> {
+    let response = http_request(
+        RELEASES_LATEST_URL,
+        MAX_METADATA_BYTES,
+        true,
+        CHECK_CONNECT_TIMEOUT,
+        CHECK_TOTAL_TIMEOUT,
+        None,
+    )?;
+    match response.status {
+        200 => match parse_release_response(&response.body, "0.0.0")? {
+            CheckOutcome::Available(release) => Ok(Some(*release)),
+            CheckOutcome::UpToDate | CheckOutcome::NoPublishedRelease => Ok(None),
+        },
+        404 => Ok(None),
+        status => Err(UpdateError::Http {
+            status,
+            url: RELEASES_LATEST_URL.to_string(),
+            detail: github_message(&response.body),
+        }),
+    }
+}
+
 /// Download, checksum-verify and install the release binary.
 ///
 /// `target_exe` is normally [`std::env::current_exe`]. It is a parameter so the
