@@ -338,10 +338,10 @@ impl SettingsPage {
             let update_manual_row = update_manual_row.clone();
             update_copy_button.connect_clicked(move |_| {
                 if let Some(display) = gtk::gdk::Display::default() {
-                    display
-                        .clipboard()
-                        .set_text(&update_manual_row.tooltip_text().unwrap_or_default());
-                    crate::ui::toast(t("settings.copied"));
+                    if let Some(command) = update_manual_row.subtitle() {
+                        display.clipboard().set_text(&command);
+                        crate::ui::toast(t("settings.copied"));
+                    }
                 }
             });
         }
