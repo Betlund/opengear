@@ -13,7 +13,7 @@ input-device grab and no background daemon.
 [Testing](docs/testing.md) · [Hardware validation](docs/hardware-validation.md) ·
 [Firmware code review](docs/review-firmware.md)
 
-> **Project status (0.1.5):** feature-complete and verified against a
+> **Project status (0.1.6):** feature-complete and verified against a
 > hardware-free simulator (198 protocol/device/profile/updater/worker/i18n/update unit tests plus
 > scripted end-to-end UI self-tests). Real-hardware validation is intentionally
 > manual: configuration writes and especially the **firmware update** require

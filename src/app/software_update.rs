@@ -201,7 +201,16 @@ pub fn restart_application() {
             return;
         }
     };
-    match std::process::Command::new(&exe).arg("--replace").spawn() {
+    // Use a tiny shell helper that waits for this process to exit before
+    // starting the freshly installed binary. This is more reliable than
+    // GApplication's REPLACE flag (which forwards activation instead of
+    // replacing on several desktop/DBus setups).
+    let spawned = std::process::Command::new("/bin/sh")
+        .arg("-c")
+        .arg("sleep 1; exec \"$0\"")
+        .arg(&exe)
+        .spawn();
+    match spawned {
         Ok(_) => {
             super::with_state(|state| {
                 state.save_now();

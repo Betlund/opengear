@@ -112,8 +112,6 @@ pub struct Options {
     pub diagnose: bool,
     /// Read-only raw HID report probe (development aid for transport bugs).
     pub probe_config: bool,
-    /// Replace an already running OpenGear instance (useful after rebuilding).
-    pub replace: bool,
     /// Read-only: dump raw input reports from the vendor interface for a few seconds.
     pub probe_events: bool,
     /// Development: exercise the performance page widgets programmatically.
@@ -174,7 +172,6 @@ impl Options {
                 }
                 "--diagnose" => options.diagnose = true,
                 "--probe-config" => options.probe_config = true,
-                "--replace" => options.replace = true,
                 "--probe-events" => options.probe_events = true,
                 "--ui-test" => options.ui_test = true,
                 "--check-app-update" => options.check_app_update = true,
@@ -534,8 +531,6 @@ pub fn run(options: Options) -> glib::ExitCode {
         || options.ui_test;
     let flags = if isolated_mode {
         gio::ApplicationFlags::NON_UNIQUE
-    } else if options.replace {
-        gio::ApplicationFlags::REPLACE
     } else {
         gio::ApplicationFlags::empty()
     };
@@ -573,6 +568,17 @@ pub fn run(options: Options) -> glib::ExitCode {
     let options_for_activate = options.clone();
     app.connect_activate(move |app| {
         set_application(app.clone());
+        // GApplication can deliver activation again (for example when a second
+        // launch forwards to this already-running instance). Only build the
+        // application once; re-initialising state and rebuilding the window from
+        // inside an activation callback corrupts GTK widget construction.
+        let already_running = APP_STATE.with(|slot| slot.borrow().is_some());
+        if already_running {
+            if let Some(window) = crate::ui::main_window() {
+                window.present();
+            }
+            return;
+        }
         let state = init_state(&options_for_activate);
         let build_started = std::time::Instant::now();
         crate::ui::build_main_window(app, Rc::clone(&state));

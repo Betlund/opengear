@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.6 — 2026-11-29
+
+- Stability: GApplication activation can be delivered to an already-running
+  instance; it now only presents the existing window instead of rebuilding the
+  application state and widgets (the latter could abort inside GTK widget
+  construction).
+- Software update restart uses a delayed relaunch (`sleep 1; exec …`) instead of
+  the GApplication REPLACE flag, which forwarded activation rather than replacing
+  the process on several desktop/DBus setups. The ineffective `--replace` option
+  was removed.
+- Unknown vendor hardware events are logged only (no toast, no UI refresh).
+
 ## 0.1.5 — 2026-11-29
 
 - Add `--install-app-update` development helper: downloads the newest published
