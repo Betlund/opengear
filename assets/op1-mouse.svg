@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Original minimal line-art illustration of a small, symmetrical wired gaming
+  mouse (top view).  Used on the overview page as a decorative illustration.
+
+  - Transparent background.
+  - Strokes use a neutral slate grey so the drawing reads on light and dark
+    themes.  Re-colour by editing the two stroke values below or by replacing
+    them with currentColor if the SVG is inlined into a themed document.
+  - viewBox is square (128x128), so the consumer can scale it freely.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Symmetrical gaming mouse, top view">
+  <title>Gaming mouse (top view)</title>
+  <g fill="none" stroke="#64748B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- body outline -->
+    <path d="M64 19 C54.5 19 47.5 27.5 46.5 42 L44.5 79 C43.5 99 51.5 111.5 64 111.5 C76.5 111.5 84.5 99 83.5 79 L81.5 42 C80.5 27.5 73.5 19 64 19 Z"/>
+
+    <!-- cable exiting the front -->
+    <path d="M64 19 C64 13.5 66.5 11 71 11"/>
+
+    <!-- left/right button split, interrupted by the scroll wheel -->
+    <path d="M64 19 V29"/>
+    <path d="M64 47 V61"/>
+
+    <!-- scroll wheel -->
+    <rect x="58.50" y="29" width="11" height="18" rx="5.5"/>
+    <path d="M59.5 35 H68.5" stroke-opacity="0.55" stroke-width="2"/>
+    <path d="M59.5 41 H68.5" stroke-opacity="0.55" stroke-width="2"/>
+
+    <!-- boundary between the button deck and the palm rest -->
+    <path d="M46.9 61 C54.5 66.5 73.5 66.5 81.1 61"/>
+
+    <!-- two side buttons on the left flank -->
+    <rect x="46.2" y="72" width="6" height="9" rx="3" stroke-width="2.2"/>
+    <rect x="45.8" y="84" width="6" height="9" rx="3" stroke-width="2.2"/>
+
+    <!-- subtle grip line on the palm rest -->
+    <path d="M52 99 C58.5 102 69.5 102 76 99" stroke-opacity="0.55" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AppStream metainfo for OpenGear.
+
+  TODO(maintainers): once the GTK4/libadwaita UI is final, add a <screenshots>
+  block referencing images under docs/screenshots/ (no screenshot files exist
+  yet, so none are referenced here).
+-->
+<component type="desktop-application">
+  <id>io.github.opengear.OpenGear</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+
+  <name>OpenGear</name>
+  <summary>Configure the Endgame Gear OP1 8k v2 gaming mouse</summary>
+  <summary xml:lang="zh-CN">配置 Endgame Gear OP1 8k v2 游戏鼠标</summary>
+
+  <description>
+    <p>
+      OpenGear is an open-source GTK4/libadwaita configuration utility for the
+      Endgame Gear OP1 8k v2 wired gaming mouse on Linux. It talks to the
+      mouse's vendor HID interface directly through hidraw: no kernel driver,
+      no input-device grab and no background daemon are required.
+    </p>
+    <p>It provides:</p>
+    <ul>
+      <li>Local multi-profile management with quick switching</li>
+      <li>Polling rate, CPI stages, lift-off distance and sensor tuning</li>
+      <li>Button remapping, multiclick filter and optical-switch modes</li>
+      <li>An optional, explicitly confirmed firmware updater (opt-in build feature)</li>
+    </ul>
+    <p xml:lang="zh-CN">
+      OpenGear 是一款面向 Linux、使用 GTK4/libadwaita 编写的开源鼠标配置工具，
+      通过 hidraw 直接与鼠标的厂商 HID 接口通信，不需要内核驱动、输入设备独占或后台守护进程。
+    </p>
+    <p>OpenGear is not affiliated with or endorsed by Endgame Gear.</p>
+  </description>
+
+  <launchable type="desktop-id">io.github.opengear.OpenGear.desktop</launchable>
+
+  <provides>
+    <binary>opengear</binary>
+  </provides>
+
+  <categories>
+    <category>Settings</category>
+    <category>HardwareSettings</category>
+  </categories>
+
+  <!-- Placeholder project URL: update this when the public repository is created. -->
+  <url type="homepage">https://github.com/Betlund/opengear</url>
+
+
+  <developer id="io.github.opengear">
+    <name>OpenGear contributors</name>
+  </developer>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="0.1.4" date="2026-11-29">
+      <description>
+        <p>Add in-application software updates from GitHub Releases (Settings → Software update): checks the official release feed on explicit request, verifies the SHA-256 checksum and ELF header, atomically replaces a writable installation and otherwise shows a verified manual install command. Includes a tag-triggered release workflow.</p>
+      </description>
+    </release>
+    <release version="0.1.3" date="2026-11-29">
+      <description>
+        <p>Keep the polling-rate dropdown usable while the firmware emits undocumented hardware events: unknown events no longer trigger a full UI refresh, and the combo model is built once instead of on every state change. Adds a scripted UI interaction test (select 4000 Hz, apply, verify).</p>
+      </description>
+    </release>
+    <release version="0.1.2" date="2026-11-29">
+      <description>
+        <p>Ignore undocumented vendor hardware-event codes instead of showing an "unknown event" notification, and add a read-only --probe-events diagnostic that dumps raw vendor input reports.</p>
+      </description>
+    </release>
+    <release version="0.1.1" date="2026-11-29">
+      <description>
+        <p>Fix configuration read-back framing on Linux hidraw (long report is framed as 0xA1; the Windows HID wrapper hid this difference). Adds staged-read retries and validation, a bootloader read-back fallback, a read-only --probe-config diagnostic and --replace for restarting after a rebuild.</p>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-11-28">
+      <description>
+        <p>First public preview.</p>
+      </description>
+    </release>
+  </releases>
+</component>

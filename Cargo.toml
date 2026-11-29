@@ -1,0 +1,44 @@
+[package]
+name = "opengear"
+version = "0.1.4"
+edition = "2021"
+rust-version = "1.92"
+description = "Open-source Linux configurator and driver for the Endgame Gear OP1 8k v2 gaming mouse"
+license = "MIT"
+readme = "README.md"
+authors = ["OpenGear contributors"]
+keywords = ["mouse", "driver", "hidraw", "endgame-gear", "gtk4"]
+categories = ["hardware-support", "gui"]
+repository = "https://github.com/Betlund/opengear"
+homepage = "https://github.com/Betlund/opengear"
+
+[features]
+default = []
+# Enables the in-app firmware updater. Firmware flashing is dangerous: keep it a
+# build-time opt-in so a default build physically cannot enter the bootloader.
+firmware-updater = []
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.11", features = ["v4_12"] }
+libadwaita = { version = "0.9", features = ["v1_5"] }
+glib = "0.22"
+gio = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+log = "0.4"
+env_logger = "0.11"
+async-channel = "2"
+libc = "0.2"
+sha2 = "0.10"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+curl = "0.4"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+strip = "debuginfo"
+codegen-units = 4

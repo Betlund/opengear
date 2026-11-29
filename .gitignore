@@ -1,0 +1,7 @@
+/target
+/.cargo-home
+/.run
+*.swp
+*.log
+.env
+/dist

@@ -1,0 +1,37 @@
+# OpenGear udev rules for the Endgame Gear OP1 8k v2.
+#
+# Grants the user of the active local session read/write access to the raw HID
+# nodes of this mouse, so OpenGear can issue HID feature reports without
+# running as root.
+#
+#   3367:1978  OP1 8k v2 in application (working) mode
+#   3367:1977  OP1 8k v2 in bootloader (ISP) mode; this product ID is only
+#              reachable when OpenGear is built with the opt-in
+#              "firmware-updater" feature
+#
+# TAG+="uaccess" is processed by systemd-logind: it grants an ACL to the
+# currently active local user and revokes it again on logout. MODE="0660"
+# keeps the device node owned by root instead of making it world-writable.
+#
+# Scope and limitations:
+#   * Permissions only. These rules cannot change how the mouse reports input,
+#     cannot change the boot-mouse interface or its report descriptors, and
+#     cannot enable any hardware behaviour that the firmware does not already
+#     support.
+#   * They match only hidraw nodes whose USB parent device carries one of the
+#     two product IDs above. No other device is affected.
+#   * OpenGear itself only opens the vendor configuration interface
+#     (Usage Page 0xFF01, Usage 0x02); it never opens or grabs the boot-mouse
+#     input interface.
+#
+# Installation:
+#   sudo install -m 0644 60-opengear.rules /etc/udev/rules.d/60-opengear.rules
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# Then log out and back in (or reconnect the mouse) so the ACL is applied.
+
+# Working mode (application): configuration channel used by the app.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1978", TAG+="uaccess", MODE="0660"
+
+# Bootloader / ISP mode: only used by the opt-in firmware updater, after the
+# user has explicitly confirmed the update.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3367", ATTRS{idProduct}=="1977", TAG+="uaccess", MODE="0660"

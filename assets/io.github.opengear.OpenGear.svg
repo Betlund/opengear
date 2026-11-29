@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OpenGear application icon.
+
+  Original geometric artwork: a rounded square tile, a stylised top-view mouse
+  silhouette and a cog-shaped scroll wheel ("gear").  No text, no vendor
+  artwork, no trademarks.  Drawn on a 128x128 canvas and readable at 16 px.
+
+  The tile carries its own saturated background so the icon keeps contrast on
+  both light and dark desktop backgrounds.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="OpenGear">
+  <title>OpenGear</title>
+  <defs>
+    <linearGradient id="tile" x1="14" y1="6" x2="116" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+
+  <!-- tile -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#tile)"/>
+  <rect x="5.75" y="5.75" width="116.5" height="116.5" rx="26.25"
+        fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
+
+  <!-- mouse body, top view: narrower at the front, rounded at the back -->
+  <path d="M64 26 C55 26 48.5 32 46.5 44 L43 80 C42 94 51 102 64 102
+           C77 102 86 94 85 80 L81.5 44 C79.5 32 73 26 64 26 Z"
+        fill="#F8FAFC"/>
+
+  <!-- scroll-wheel recess -->
+  <ellipse cx="64" cy="44" rx="12" ry="13" fill="#E2E8F0"/>
+
+  <!-- left/right button split, from the front edge down to the wheel -->
+  <path d="M64 27 V34" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- boundary between the button deck and the palm rest -->
+  <path d="M46 57 C54.5 63.5 73.5 63.5 82 57"
+        fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- cog-shaped scroll wheel -->
+  <path d="M 60.7 38.28 A 6.6 6.6 0 0 1 62.07 37.69 L 62.26 34.15 A 10 10 0 0 1 65.74 34.15 L 65.93 37.69 A 6.6 6.6 0 0 1 67.3 38.28 A 6.6 6.6 0 0 1 68.5 39.17 L 71.66 37.57 A 10 10 0 0 1 73.4 40.58 L 70.43 42.52 A 6.6 6.6 0 0 1 70.6 44 A 6.6 6.6 0 0 1 70.43 45.48 L 73.4 47.42 A 10 10 0 0 1 71.66 50.43 L 68.5 48.83 A 6.6 6.6 0 0 1 67.3 49.72 A 6.6 6.6 0 0 1 65.93 50.31 L 65.74 53.85 A 10 10 0 0 1 62.26 53.85 L 62.07 50.31 A 6.6 6.6 0 0 1 60.7 49.72 A 6.6 6.6 0 0 1 59.5 48.83 L 56.34 50.43 A 10 10 0 0 1 54.6 47.42 L 57.57 45.48 A 6.6 6.6 0 0 1 57.4 44 A 6.6 6.6 0 0 1 57.57 42.52 L 54.6 40.58 A 10 10 0 0 1 56.34 37.57 L 59.5 39.17 A 6.6 6.6 0 0 1 60.7 38.28 Z"
+        fill="#F59E0B"/>
+  <circle cx="64" cy="44" r="3.2" fill="#F8FAFC"/>
+</svg>

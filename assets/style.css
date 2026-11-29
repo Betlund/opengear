@@ -1,0 +1,150 @@
+/* OpenGear application stylesheet.
+ *
+ * Only additive styling on top of libadwaita's Adwaita stylesheet. All colors
+ * are derived from Adwaita named colours (or alpha blends of them) so light and
+ * dark themes are handled automatically by the style manager.
+ */
+
+/* ---- sidebar ---------------------------------------------------------- */
+.og-sidebar {
+  background-color: alpha(@theme_fg_color, 0.035);
+  border-right: 1px solid alpha(@theme_fg_color, 0.08);
+}
+
+.og-sidebar row {
+  border-radius: 9px;
+}
+
+/* ---- hero card -------------------------------------------------------- */
+.og-hero {
+  padding: 24px;
+  border-radius: 18px;
+  background-image: linear-gradient(
+    135deg,
+    alpha(@accent_bg_color, 0.20),
+    alpha(@accent_bg_color, 0.05)
+  );
+  border: 1px solid alpha(@accent_bg_color, 0.18);
+}
+
+.og-hero-title {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.og-mouse-art {
+  opacity: 0.9;
+  color: alpha(@theme_fg_color, 0.75);
+}
+
+/* ---- chips ------------------------------------------------------------ */
+.og-chip {
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.82rem;
+  background-color: alpha(@theme_fg_color, 0.07);
+  color: alpha(@theme_fg_color, 0.75);
+}
+
+.og-chip.on {
+  background-color: alpha(@accent_bg_color, 0.16);
+  color: @accent_color;
+}
+
+.og-chip.off {
+  background-color: alpha(@theme_fg_color, 0.07);
+  color: alpha(@theme_fg_color, 0.55);
+}
+
+.og-chip.accent {
+  background-color: alpha(@accent_bg_color, 0.16);
+  color: @accent_color;
+}
+
+/* ---- statistics ------------------------------------------------------- */
+.og-stat {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background-color: @card_bg_color;
+  border: 1px solid alpha(@theme_fg_color, 0.07);
+}
+
+.og-stat-value {
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.og-stat-label {
+  font-size: 0.83rem;
+}
+
+/* ---- profile cards ---------------------------------------------------- */
+.og-profile-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  transition: background-color 120ms ease-in-out;
+}
+
+.og-profile-card.active {
+  background-color: alpha(@accent_bg_color, 0.09);
+  border: 1px solid alpha(@accent_bg_color, 0.45);
+}
+
+.og-profile-card:hover {
+  background-color: alpha(@theme_fg_color, 0.05);
+}
+
+/* ---- avatars ---------------------------------------------------------- */
+.og-avatar {
+  border-radius: 999px;
+  background-color: alpha(@accent_bg_color, 0.14);
+  color: @accent_color;
+}
+
+.og-avatar.accent {
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+}
+
+/* ---- status dot ------------------------------------------------------- */
+.og-status-dot {
+  font-size: 10px;
+  color: alpha(@theme_fg_color, 0.35);
+}
+
+.og-status-dot.on {
+  color: @accent_color;
+}
+
+.og-status-dot.off {
+  color: alpha(@theme_fg_color, 0.3);
+}
+
+/* ---- misc ------------------------------------------------------------- */
+.og-action-popover {
+  padding: 4px;
+}
+
+.og-mono {
+  font-family: monospace;
+}
+
+.og-flash-progress {
+  min-height: 10px;
+  border-radius: 999px;
+}
+
+.og-flash-warning {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: alpha(@error_bg_color, 0.12);
+  border: 1px solid alpha(@error_bg_color, 0.35);
+}
+
+.og-firmware-available {
+  background-color: alpha(@accent_bg_color, 0.10);
+  border: 1px solid alpha(@accent_bg_color, 0.35);
+  border-radius: 14px;
+  padding: 16px;
+}
